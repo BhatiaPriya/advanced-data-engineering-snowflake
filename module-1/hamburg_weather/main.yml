@@ -35,10 +35,10 @@ jobs:
           TARGET_BRANCH="${GITHUB_BASE_REF:-${GITHUB_REF#refs/heads/}}"
           
           if [[ $TARGET_BRANCH == "staging" ]]; then
-            echo "DEPLOY_ENV=staging" >> $GITHUB_ENV
+            echo "DEPLOY_ENV=STAGING" >> $GITHUB_ENV
             echo "Environment set to staging"
           elif [[ $TARGET_BRANCH == "main" ]]; then
-            echo "DEPLOY_ENV=prod" >> $GITHUB_ENV
+            echo "DEPLOY_ENV=PROD" >> $GITHUB_ENV
             echo "Environment set to production"
           else
             echo "Unexpected branch: $TARGET_BRANCH"
@@ -61,7 +61,12 @@ jobs:
         run: |
           # Export TARGET_BRANCH for use in this step
           echo "Using branch: ${GITHUB_REF_NAME}"
-          snow git execute @advanced_data_engineering_snowflake/branches/FIX-ME/module-1/hamburg_weather/pipeline/data/ \
-          -D "env='${{  }}'" \
+          snow git execute @advanced_data_engineering_snowflake/branches/${GITHUB_REF_NAME}/module-1/hamburg_weather/pipeline/data/ \
+          -D "env='${DEPLOY_ENV}'" \
+          --database=COURSE_REPO \
+          --schema=PUBLIC
+          
+          snow git execute @advanced_data_engineering_snowflake/branches/${GITHUB_REF_NAME}/module-1/hamburg_weather/pipeline/objects/ \
+          -D "env='${DEPLOY_ENV}'" \
           --database=COURSE_REPO \
           --schema=PUBLIC
