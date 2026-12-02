@@ -69,7 +69,7 @@ SELECT
     dw.city_name,
     dw.date_valid_std,
     MAX(dw.max_wind_speed_100m_mph) AS max_wind_speed_100m_mph
-FROM harmonized.daily_weather_v dw
+FROM {{env}}_tasty_bytes.harmonized.daily_weather_v dw
 WHERE 1=1
     AND dw.country_desc IN ('Germany')
     AND dw.city_name = 'Hamburg'
